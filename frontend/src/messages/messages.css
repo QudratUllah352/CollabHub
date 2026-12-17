@@ -1,0 +1,23 @@
+.mk-chat {
+  max-height: 48dvh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mk-chat article {
+  align-self: flex-start;
+  background: #f2f3fa;
+  max-width: 86%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  white-space: pre-wrap;
+}
+.mk-chat article.mine {
+  align-self: flex-end;
+  background: #ece7ff;
+}
+.mk-chat time {
+  display: block;
+  font-size: 11px;
+}

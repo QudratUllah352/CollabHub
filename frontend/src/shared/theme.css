@@ -1,0 +1,338 @@
+.appearance,
+.mk .appearance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.appearance select,
+.mk .appearance select {
+  width: auto;
+  min-height: 38px;
+  border-radius: 12px;
+  padding: 6px 10px;
+  background: #f2f1fa;
+  border: 1px solid #dfdded;
+  color: #423674;
+  font-size: 14px;
+}
+#account-panel .appearance {
+  padding: 8px;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #11121d;
+  --surface: #1c1e2d;
+  --raised: #26283c;
+  --ink: #f1f0fd;
+  --muted: #bbbcd4;
+  --line: #393b52;
+  --link: #bbaaff;
+}
+[data-theme="dark"] :is(body, .mk, .access-layout) {
+  background: var(--canvas);
+  color: var(--ink);
+  --violet: var(--link);
+}
+[data-theme="dark"]
+  :is(
+    .bg-light-surface,
+    .workspace > header,
+    .workspace > nav,
+    .workspace .workspace-panel,
+    .settings-card,
+    .mk-card,
+    .mk-empty,
+    .insight,
+    .summary a,
+    .job-ring > div,
+    .creator-grid .creator-tile,
+    .profile-sheet,
+    .confirm-box,
+    .finder,
+    .mk-chat article:not(.mine),
+    .workspace .board .mk-empty,
+    .workspace .brief,
+    .workspace .proposal,
+    .workspace .work-item,
+    .workspace .chat-thread,
+    .workspace .ledger-row,
+    .admin-shell .mk-card
+  ):not(.mk-hero):not(.balance-panel) {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+[data-theme="dark"]
+  :is(
+    .text-light-on-surface,
+    .summary a strong,
+    .workspace .deadline,
+    .workspace #account-panel a,
+    .workspace-panel strong,
+    .creator-tile h2,
+    .workspace .discover-switch button[aria-pressed="true"]
+  ) {
+  color: var(--ink);
+}
+[data-theme="dark"]
+  :is(
+    .bg-light-background,
+    .bg-light-surface-low,
+    .bg-primary-container,
+    [class*="bg-primary-container/"],
+    .workspace .board > .mk-stack,
+    .workspace .discover-switch,
+    .workspace .discover-switch button[aria-pressed="true"],
+    .quote-line > div,
+    .submission,
+    .proposal blockquote,
+    .work-item form,
+    .deal-tabs,
+    .rate-line,
+    .preview-brief,
+    .creator-callout,
+    .admin-shell .admin-filters,
+    .workspace > header .bell-trigger,
+    .workspace .panel-title button,
+    .profile-sheet header button
+  ) {
+  background: var(--raised);
+  color: var(--ink);
+  border-color: var(--line);
+}
+[data-theme="dark"]
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    select,
+    .mk .appearance select,
+    .finder :is(select, input),
+    .mk :is(input, select, textarea)
+  ) {
+  color: var(--ink);
+  background: var(--raised);
+  border-color: var(--line);
+}
+[data-theme="dark"] .finder :is(select, input) {
+  background: var(--surface);
+}
+[data-theme="dark"]
+  :is(
+    .text-light-on-surface-muted,
+    .intro p,
+    .install-strip p,
+    .country,
+    .spotlight .browse-heading span,
+    .insight small,
+    .mk small,
+    .mk time,
+    .summary a span,
+    .mk header a,
+    .workspace > nav a,
+    .brief .mk-copy,
+    .choose-chat,
+    .work-flow li,
+    .workspace .trend .columns button,
+    .creator-tile small,
+    .deadline span,
+    .workspace .discover-switch button
+  ) {
+  color: var(--muted);
+}
+[data-theme="dark"]
+  :is(
+    .text-primary,
+    .headline em,
+    .browse-heading button,
+    .profile-open,
+    .creator-tile a,
+    .mk .eyeline,
+    .workspace .filter-panel summary,
+    .composer summary,
+    .summary a small,
+    .workspace > nav .rail-logo,
+    .workspace .trend .columns button[aria-pressed="true"],
+    .work-flow li[aria-current],
+    .step-track li[aria-current],
+    .intent a
+  ) {
+  color: var(--link);
+}
+[data-theme="dark"]
+  :is(
+    .workspace > nav a[aria-current],
+    .workspace > nav button.mobile-more,
+    .workspace #account-panel a:hover,
+    .contact[aria-current]
+  ) {
+  background: #342e5d;
+  color: #d3caff;
+}
+[data-theme="dark"]
+  :is(
+    .border-light-outline,
+    .border-light-outline-strong,
+    .panel-title,
+    .workspace-panel li,
+    .insight li,
+    .workspace .brief .brief-meta,
+    .builder-controls,
+    .deadline,
+    .composer,
+    .chat-thread > .mk-row,
+    .creator-tile .mk-row,
+    .finder label,
+    .shot
+  ) {
+  border-color: var(--line);
+}
+[data-theme="dark"]
+  :is(
+    .summary-main,
+    .summary-main span,
+    .summary-main small,
+    .admin-shell .mk-hero,
+    .mk .balance-panel,
+    .admin-shell .mk-hero a,
+    .mk-chat article.mine a
+  ) {
+  color: white;
+}
+[data-theme="dark"]
+  .mk
+  :is(
+    button:not(.primary):not([type="submit"]):not(.mobile-more):not(.account-trigger):not(.bell-trigger):not(
+        .save-heart
+      ):not([aria-pressed="true"]),
+    .mk-btn:not(.primary)
+  ):not(.columns button) {
+  background: #373353;
+  color: #ddd5ff;
+}
+[data-theme="dark"] .mk :is(button.danger, [role="alert"]) {
+  color: #ffb0be;
+}
+[data-theme="dark"] .step-track li {
+  color: var(--muted);
+}
+[data-theme="dark"] .step-track li:not([aria-current]) span {
+  background: var(--raised);
+}
+[data-theme="dark"] :is(.work-flow li.finished, .step-track li.passed) {
+  color: #74dabb;
+}
+[data-theme="dark"] .trend .columns button span {
+  background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 32px);
+}
+[data-theme="dark"] .workspace .proposal .quote-line > div {
+  color: var(--ink);
+}
+[data-theme="dark"] .workspace .mk-badge {
+  background: #373353;
+  color: #e0d9ff;
+}
+[data-theme="dark"] .mk .mk-badge:is(.completed, .active, .accepted) {
+  background: #134638;
+  color: #97edd3;
+}
+[data-theme="dark"] .mk .mk-badge:is(.declined, .cancelled, .blocked, .failed) {
+  background: #522a3a;
+  color: #ffc1cf;
+}
+[data-theme="dark"] .access-form [aria-checked="true"] {
+  background: #302854;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-panel:popover-open,
+  .confirm-box[open],
+  .profile-sheet[open],
+  .chat-thread,
+  .builder fieldset:not([hidden]) {
+    animation: appear 0.18s ease-out;
+  }
+  .workspace .mk-btn,
+  .workspace button,
+  .admin-nav a,
+  .contact {
+    transition:
+      background-color 0.16s,
+      transform 0.16s,
+      box-shadow 0.16s;
+  }
+  .workspace button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+[data-theme="dark"] .profile-setup > main {
+  background: var(--surface);
+  border-color: var(--line);
+}
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #a4a5be;
+}
+[data-theme="dark"] .mk-loading i {
+  background: var(--raised);
+}
+[data-theme="dark"] .workspace .mk-chat article.mine a {
+  color: white;
+}
+[data-theme="dark"] .workspace .contact[aria-current] {
+  background: #322957;
+  border-color: #8264ff;
+}
+
+[data-theme="dark"] .password-help {
+  color: var(--muted);
+}
+[data-theme="dark"] .password-help span[data-met="true"] {
+  color: #81d9b2;
+}
+[data-theme="dark"] .step-track li:not(.passed):not([aria-current]) {
+  border-color: var(--line);
+}
+[data-theme="dark"] .workspace .insight .job-ring {
+  --empty-ring: var(--line);
+}
+[data-theme="dark"] .mk .mk-chat article.mine time {
+  color: white;
+}
+[data-theme="dark"] .workspace .workspace-panel form button {
+  color: #ffd7e3;
+  background: #542843;
+}
+
+[data-theme="dark"] .workspace .discover-switch button[aria-pressed="true"] {
+  background: #6041da;
+  color: white;
+}
+[data-theme="dark"] .workspace .discover-switch button[aria-pressed="false"] {
+  background: transparent;
+  color: var(--muted);
+}

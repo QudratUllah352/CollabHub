@@ -1,0 +1,210 @@
+.workspace main:has(.builder, .campaign-results) {
+  max-width: 1150px;
+}
+.builder,
+.campaign-results {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.step-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-column: 1/-1;
+}
+.step-track li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 3px solid #dedeea;
+  padding: 8px 0 14px;
+  color: #64647b;
+  font-size: 14px;
+  font-weight: 600;
+}
+.step-track li span {
+  display: grid;
+  place-items: center;
+  background: #eaeaf4;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.step-track li[aria-current] {
+  color: #5437cf;
+  border-color: #6748e0;
+}
+.step-track li[aria-current] span {
+  background: #6547e1;
+  color: white;
+}
+.step-track .passed {
+  border-color: #2e947b;
+  color: #19755e;
+}
+.step-track .passed span {
+  background: #dcf5ec;
+}
+.workspace .builder-body {
+  padding: clamp(16px, 3vw, 32px);
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.builder-body h2:focus {
+  outline: none;
+}
+.builder-body > small {
+  font-weight: 600;
+  color: #6246c8;
+}
+.builder-body fieldset:not([hidden]) {
+  display: grid;
+  gap: 18px;
+  border: none;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+}
+.builder-body fieldset small {
+  margin-top: -12px;
+}
+.builder-body label,
+.campaign-filters label {
+  font-weight: 600;
+  font-size: 14px;
+  min-width: 0;
+}
+.builder-body :is(input, select, textarea),
+.campaign-filters :is(input, select) {
+  font-weight: 400;
+  font-size: 16px;
+  min-height: 46px;
+}
+.builder-controls,
+.suggestions,
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.builder-controls {
+  border-top: 1px solid #eceaf4;
+  padding-top: 18px;
+}
+.builder-controls button[type="submit"] {
+  margin-left: auto;
+}
+.suggestions {
+  margin-top: 9px;
+}
+.workspace .suggestions button {
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 22px;
+  font-size: 13px;
+}
+.workspace .suggestions button[aria-pressed="true"] {
+  background: #5e41ce;
+  color: white;
+}
+.preview-brief {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  background: linear-gradient(140deg, #ebe6ff, #f5edf2);
+  border-radius: 22px;
+  align-self: start;
+  min-width: 0;
+}
+.preview-brief .mk-copy {
+  max-height: 240px;
+  overflow: auto;
+}
+.workspace .brief {
+  gap: 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.workspace .brief .brief-tags {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.brief .brief-tags:empty {
+  display: none;
+}
+.brief-tags .mk-badge {
+  max-width: 100%;
+  white-space: normal;
+  background: #f2effc;
+  color: #594493;
+}
+.brief .mk-copy {
+  line-height: 1.65;
+  color: #55586d;
+}
+.workspace .campaign-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+  gap: 14px;
+  align-items: end;
+}
+.filter-actions {
+  justify-content: flex-end;
+}
+.campaign-results > div:has(.brief) {
+  display: grid;
+  min-width: 0;
+}
+.campaign-results .brief {
+  height: 100%;
+  grid-template-rows: auto auto 1fr;
+}
+.campaign-results > .mk-row,
+.campaign-results > .mk-empty,
+.campaign-results > .mk-loading,
+.campaign-results > [role="alert"] {
+  grid-column: 1/-1;
+}
+.campaign-results .brief > a {
+  justify-self: end;
+}
+@media (min-width: 1000px) {
+  .builder:has(.preview-brief) {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+  .preview-brief {
+    position: sticky;
+    top: 110px;
+  }
+  .campaign-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .builder:not(:has(.preview-brief)) .builder-body {
+    max-width: 760px;
+  }
+}
+@media (max-width: 560px) {
+  .step-track li {
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .builder {
+    gap: 14px;
+  }
+  .workspace .builder-body {
+    padding: 14px;
+  }
+  .builder-body input[type="date"] {
+    appearance: none;
+  }
+  .builder-controls button {
+    padding: 10px;
+  }
+}

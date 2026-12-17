@@ -1,0 +1,268 @@
+.mk {
+  --violet: #5846d5;
+  color: #27283b;
+  font:
+    15px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  max-width: 32rem;
+  margin: auto;
+  min-height: 100dvh;
+  overflow-wrap: anywhere;
+}
+.mk :is(header, .mk-row, nav) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.mk > header,
+.mk > nav {
+  background: white;
+  border-bottom: 1px solid #e5e5f0;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 14px 16px;
+}
+.mk > nav {
+  position: fixed;
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 32rem;
+  margin: auto;
+  padding: 10px 6px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid #e5e5f0;
+  gap: 0;
+}
+.mk nav a {
+  flex: 1;
+  color: #66677d;
+  display: grid;
+  justify-items: center;
+  font-size: 11px;
+  gap: 4px;
+}
+.mk nav svg {
+  width: 20px;
+  height: 20px;
+}
+.mk nav a[aria-current],
+.mk a {
+  color: var(--violet);
+  font-weight: 600;
+}
+.mk header a,
+.mk small,
+.mk time {
+  font-size: 12px;
+  color: #65677d;
+}
+.mk h1,
+.mk h2,
+.mk h3,
+.mk strong {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.mk h1 {
+  font-size: 19px;
+}
+.mk h2 {
+  font-size: 18px;
+}
+.mk h3 {
+  font-size: 16px;
+}
+.mk main,
+.mk-card,
+.mk form:not(header form),
+.mk-stack {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.mk main {
+  padding: 20px 16px 110px;
+}
+.mk-card,
+.mk-empty {
+  padding: 18px;
+  background: white;
+  border: 1px solid #e5e5ef;
+  border-radius: 18px;
+  box-shadow: 0 3px 10px #24245305;
+}
+.mk-empty {
+  color: #66677d;
+  text-align: center;
+  padding: 26px 16px;
+  border-style: dashed;
+}
+.mk .mk-hero {
+  background: linear-gradient(120deg, #5742ca, #7869ee);
+  color: white;
+  border: none;
+}
+.mk-hero strong {
+  font-size: 26px;
+}
+.mk .mk-hero a {
+  color: white;
+  text-decoration: underline;
+}
+.mk-row {
+  flex-wrap: wrap;
+}
+.mk-grow {
+  flex: 1;
+  min-width: 0;
+}
+.mk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.mk :is(button, .mk-btn) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #f0edff;
+  color: var(--violet);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+.mk :is(button[type="submit"], .primary, .mk-btn.primary) {
+  background: #6453de;
+  color: white;
+}
+.mk header button {
+  padding: 6px;
+  font-size: 12px;
+  min-height: 36px;
+}
+.mk header form button {
+  background: transparent;
+  color: var(--violet);
+}
+.mk button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.mk :is(a, button):hover {
+  filter: brightness(0.88);
+}
+.mk :is([role="alert"], .danger) {
+  color: #aa2433;
+}
+.mk label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+.mk :is(input, select, textarea) {
+  background-color: #fafafe;
+  border: 1px solid #dadae9;
+  padding: 10px;
+  border-radius: 10px;
+  width: 100%;
+  min-width: 0;
+  font:
+    400 16px/1.4 Inter,
+    system-ui;
+  color: #27283b;
+}
+.mk textarea {
+  min-height: 84px;
+}
+.mk summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--violet);
+}
+.mk details[open] > summary {
+  margin-bottom: 12px;
+}
+.mk-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #f2efff;
+  color: #5341c3;
+  text-transform: capitalize;
+}
+.mk-badge:is(.completed, .active, .accepted) {
+  background: #d8f8ee;
+  color: #00674f;
+}
+.mk-badge:is(.pending, .revision, .countered) {
+  background: #fff1d6;
+  color: #815300;
+}
+.mk-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eee9ff;
+  color: var(--violet);
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: bold;
+}
+.mk-grid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.mk-loading {
+  display: grid;
+  gap: 12px;
+}
+.mk-loading i {
+  height: 82px;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #e7e8f2 25%, #f8f9ff 40%, #e7e8f2 55%);
+  background-size: 250% 100%;
+  animation: mk-load 1.4s linear infinite;
+}
+@keyframes mk-load {
+  to {
+    background-position: -170% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-loading i {
+    animation: none;
+  }
+}
+.mk .mk-copy {
+  white-space: pre-wrap;
+}
+.mk .mk-card .mk-card {
+  padding: 12px;
+  box-shadow: none;
+}
+
+.mk-loading,
+#root > .mk-card {
+  max-width: 32rem;
+  margin-inline: auto;
+  width: 100%;
+}
+.mk > main > div:empty {
+  display: none;
+}

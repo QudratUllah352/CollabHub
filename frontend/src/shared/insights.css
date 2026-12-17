@@ -1,0 +1,198 @@
+.insights {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+}
+.insight {
+  background: white;
+  border: 1px solid #e3e5f0;
+  box-shadow: 0 4px 18px #26264306;
+  border-radius: 20px;
+  padding: clamp(16px, 2vw, 26px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.insight-title,
+.trend-value,
+.pipeline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.insight-title a,
+.insight small,
+.deadline span {
+  font-size: 13px;
+}
+.insight small,
+.deadline span {
+  color: #676780;
+}
+.trend-value strong,
+.job-ring strong {
+  font:
+    600 26px/1.2 Poppins,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.trend .columns {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+.workspace .trend .columns button {
+  width: 100%;
+  justify-items: stretch;
+  background: none;
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  color: #676780;
+  font-size: 12px;
+  min-width: 0;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.trend .columns button span {
+  width: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  height: 99px;
+  background: repeating-linear-gradient(to top, #efeff7 0 1px, transparent 1px 32px);
+}
+.trend .columns i {
+  width: min(60%, 40px);
+  border-radius: 7px 7px 1px 1px;
+  background: #c8befd;
+  min-height: 3px;
+}
+.workspace .trend .columns button[aria-pressed="true"] {
+  color: #5334cd;
+  font-weight: 700;
+}
+.trend .columns :is(button:hover, button[aria-pressed="true"]) i {
+  background: linear-gradient(#977fff, #5940dc);
+}
+.pipeline {
+  flex: 1;
+  justify-content: space-evenly;
+  gap: clamp(12px, 2vw, 28px);
+}
+.job-ring,
+.job-ring > div {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.job-ring {
+  width: clamp(112px, 12vw, 156px);
+}
+.job-ring > div {
+  background: white;
+  width: 78%;
+}
+.insight ul {
+  margin: 0;
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  font-size: 14px;
+}
+.pipeline ul {
+  flex: 1 1 145px;
+}
+.insight li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.insight li i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #cecddd;
+  flex: none;
+}
+.insight li b,
+.activity small {
+  margin-left: auto;
+  flex: none;
+}
+.activity li i.fresh {
+  background: #6b50df;
+}
+.activity li + li,
+.deadline {
+  border-top: 1px solid #efeff7;
+  padding-top: 14px;
+}
+.workspace .deadline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 155px;
+  align-items: center;
+  gap: 20px;
+  color: #26243e;
+}
+.deadline small {
+  display: block;
+  margin-top: 4px;
+}
+.deadline progress {
+  accent-color: #6445e7;
+  width: 100%;
+  height: 12px;
+}
+.deadline:hover strong {
+  text-decoration: underline;
+}
+.workspace .shortcuts {
+  justify-self: end;
+}
+@media (max-width: 1030px) {
+  .insights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pipeline ul {
+    max-width: 350px;
+  }
+  .workspace .deadline {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+@media (max-width: 540px) {
+  .workspace .shortcuts {
+    justify-self: stretch;
+  }
+  .pipeline {
+    flex-direction: column;
+  }
+  .pipeline ul {
+    flex: auto;
+    width: 100%;
+  }
+  .activity li {
+    flex-wrap: wrap;
+  }
+  .activity li span {
+    flex: 1 1 140px;
+  }
+  .activity small {
+    margin-left: 19px;
+  }
+  .trend-value strong {
+    font-size: 23px;
+  }
+  .insight-title h2 {
+    font-size: 17px;
+  }
+}
